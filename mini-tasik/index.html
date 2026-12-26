@@ -211,11 +211,11 @@ svg{flex:none}
     </header>
 
     <section class="panel name">
-      <div class="panel-h"><label for="pt">Nama pengambil</label></div>
+      <div class="panel-h"><label for="pt">Nama Customer 2</label></div>
       <div class="name-in">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9A7B3A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>
           <input id="pt" type="text" autocomplete="off" spellcheck="false" maxlength="60" enterkeyhint="done" placeholder="Contoh: Sinar Jaya" aria-describedby="pt-hint" required>
-          <button type="button" class="pt-clear" id="pt-clear" aria-label="Hapus nama pengambil" aria-keyshortcuts="Escape" title="Hapus nama (Esc)" hidden><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></button>
+          <button type="button" class="pt-clear" id="pt-clear" aria-label="Hapus Nama Customer 2" aria-keyshortcuts="Escape" title="Hapus nama (Esc)" hidden><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></button>
         </div>
       <div class="hint" id="pt-hint"><span class="hint-long">Customer Anda yang mengambil barang. </span>Tercetak di kartu dan tersimpan di QR. <span id="pt-count" hidden></span><span class="kbd-hint"><b>Enter</b>salin gambar <b>Esc</b>kosongkan</span></div>
     </section>
@@ -225,7 +225,7 @@ svg{flex:none}
       <div class="stage"><div class="card-box" id="card-box">
         <canvas id="kartu" width="1012" height="638" role="img" aria-label="Kartu customer"></canvas>
         <div class="glint" id="glint" aria-hidden="true"></div>
-        <div class="need" id="need">Isi nama pengambil dulu</div>
+        <div class="need" id="need">Isi Nama Customer 2 dulu</div>
       </div></div>
       <div class="actions">
         <button type="button" class="btn btn-primary" id="btn-wa" disabled>
@@ -2779,7 +2779,7 @@ function drawCardB(ctx, W, H, c, pt, qr, opt) {
     y += 20;
     ctx.font = '700 19px ' + SANS; ctx.fillStyle = '#d6b46a';
     if ('letterSpacing' in ctx) ctx.letterSpacing = '2px';
-    ctx.fillText('PENGAMBIL', tx, y); y += 27;
+    ctx.fillText('NAMA CUSTOMER 2', tx, y); y += 27;
     if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
     var pk = fit(pt, '400', 27, 20, maxW, 2, SANS);
     ctx.font = '400 ' + pk.size + 'px ' + SANS; ctx.fillStyle = '#f4f6f8';
@@ -2800,7 +2800,7 @@ function drawCardB(ctx, W, H, c, pt, qr, opt) {
   function render() {
     var raw = $('pt').value, pt = ptValue(), ok = pt.length > 0;
     lastRaw = drawCard(TOKO_ROW, pt); lastBlob = null;
-    cv.setAttribute('aria-label', 'Kartu ' + TOKO.nt + ', ' + TOKO.at + (ok ? ', pengambil ' + pt : ', pengambil belum diisi'));
+    cv.setAttribute('aria-label', 'Kartu ' + TOKO.nt + ', ' + TOKO.at + (ok ? ', Nama Customer 2: ' + pt : ', Nama Customer 2 belum diisi'));
     $('need').classList.toggle('off', ok);
     if (ok && !wasOk) glint();                                 // nama pertama kali masuk ke kartu
     wasOk = ok;
@@ -2846,7 +2846,7 @@ function drawCardB(ctx, W, H, c, pt, qr, opt) {
   }
   function needName() {
     if (ptValue()) return false;
-    showToast('Isi nama pengambil dulu, baru kartunya bisa dikirim.', 'err');
+    showToast('Isi Nama Customer 2 dulu, baru kartunya bisa dikirim.', 'err');
     $('pt').focus();
     return true;
   }
